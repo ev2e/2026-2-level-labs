@@ -46,6 +46,16 @@ class Sentence:
             position (int): Position of the sentence in the text.
         """
 
+        if not isinstance(text,str):
+            raise IncorrectArgumentError("error")
+        if not isinstance(position,int):
+            raise IncorrectArgumentError("error")
+
+        self._text = text
+        self._position = position
+        self._preprocessed = ()
+        self._encoded = ()
+
     def __eq__(self, other: object) -> bool:
         """
         Checks equality between two Sentence instances.
@@ -74,6 +84,8 @@ class Sentence:
             str: String representation of the sentence.
         """
 
+        return f"Sentence(text={self._text}, position={self._position})"
+
     def get_encoded(self) -> EncodedSentence:
         """
         Returns the encoded representation of the sentence.
@@ -81,6 +93,8 @@ class Sentence:
         Returns:
             EncodedSentence: Encoded sequence of integers.
         """
+
+        return self._encoded
 
     def get_position(self) -> int:
         """
@@ -90,6 +104,8 @@ class Sentence:
             int: Position of the sentence.
         """
 
+        return self._position
+
     def get_preprocessed(self) -> PreprocessedSentence:
         """
         Returns the preprocessed representation of the sentence.
@@ -97,6 +113,8 @@ class Sentence:
         Returns:
             PreprocessedSentence: Preprocessed sequence of tokens.
         """
+
+        return self._preprocessed
 
     def get_text(self) -> str:
         """
@@ -106,6 +124,8 @@ class Sentence:
             str: Text of the sentence.
         """
 
+        return self._text
+
     def set_encoded(self, encoded_sentence: EncodedSentence) -> None:
         """
         Sets the encoded representation of the sentence.
@@ -113,6 +133,12 @@ class Sentence:
         Args:
             encoded_sentence (EncodedSentence): Encoded sequence of integers.
         """
+        if not isinstance(encoded_sentence, tuple):
+            raise IncorrectArgumentError('error')
+        if not all(isinstance(token,int) for token in encoded_sentence):
+            raise IncorrectArgumentError ("error")
+
+        self._encoded = encoded_sentence
 
     def set_preprocessed(self, preprocessed_sentence: PreprocessedSentence) -> None:
         """
@@ -122,6 +148,12 @@ class Sentence:
             preprocessed_sentence (PreprocessedSentence): Preprocessed sequence of tokens.
         """
 
+        if not isinstance(preprocessed_sentence, tuple):
+            raise IncorrectArgumentError('error')
+        if not all(isinstance(token,str) for token in preprocessed_sentence):
+            raise IncorrectArgumentError ("error")
+
+        self._preprocessed = preprocessed_sentence
 
 class SentencePreprocessor:
     """
@@ -132,6 +164,8 @@ class SentencePreprocessor:
         _punctuation (Sequence[str]): Punctuation symbols to remove during text cleaning.
     """
 
+
+
     def __init__(self, stop_words: Sequence[str], punctuation: Sequence[str]) -> None:
         """
         Initializes the text preprocessor.
@@ -140,6 +174,13 @@ class SentencePreprocessor:
             stop_words (Sequence[str]): Insignificant words to remove from tokens.
             punctuation (Sequence[str]): Punctuation symbols to remove during text cleaning.
         """
+
+        if not isinstance (stop_words, Sequence) or not all(isinstance(word,str) for word in stop_words):
+            raise IncorrectArgumentError("error")
+        if not isinstance (punctuation, Sequence) or not all(isinstance(punc,str) for punc in stop_words):
+            raise IncorrectArgumentError("error")
+        self._stop_words = stop_words
+        self._punctuation = punctuation
 
     def __str__(self) -> str:
         """
