@@ -40,6 +40,8 @@ def main() -> None:
     )
     assert result
 
+
+
     print("Tokens:", tokens[:50])
     print("Encoded corpus:", encoded_corpus[:50])
     print("Decoded text:", decoded_text[:200])
@@ -48,6 +50,24 @@ def main() -> None:
 
     result = language_model.build()
     assert result
+
+    wanted_token = "v"
+    wanted_id = None
+    for stored_token, identifier in text_processor._storage.items():
+        if stored_token == wanted_token:
+            wanted_id = identifier
+
+    if wanted_id is None:
+        return None
+
+    else:
+        count = 0
+        for n_gram in language_model._n_gram_frequencies:
+            if wanted_id in n_gram:
+                print("".join(text_processor._decode(n_gram)))
+                count += 1
+                if count >= 20:
+                    break
 
     greedy_generator = GreedyTextGenerator(
         language_model, text_processor
